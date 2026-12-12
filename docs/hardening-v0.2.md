@@ -121,7 +121,7 @@ For an already-installed adapter, `deploy/repair-codex-runtime.ps1` is a one-tim
 
 ## Verification
 
-The current suite has 56 cases, including runtime staging/extension-cleanup regression fixtures. Published CI passed the 56-case suite on supported platforms for runtime-fix commit `2c94fac`, including the Windows native checks. Windows cases skip on other platforms. The live same-conversation OpenCode/Codex wake results are independently recorded rather than inferred from fixture/CI results.
+At the cutover, the suite had 56 cases, including runtime staging/extension-cleanup regression fixtures, and published CI passed it on supported platforms for runtime-fix commit `2c94fac`, including the Windows native checks. The 0.2.0 suite has 800 cases; see the [test skip audit](test-skip-audit.md) and the [0.2.0 release notes](release-notes-0.2.0.md). Windows cases skip on other platforms. The live same-conversation OpenCode/Codex wake results are independently recorded rather than inferred from fixture/CI results.
 
 ## Recorded live cutover
 

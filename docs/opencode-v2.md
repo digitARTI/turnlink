@@ -1,6 +1,6 @@
 # OpenCode V2 migration
 
-Turnlink's OpenCode adapter is V2-only: minimum 2.0.28, major version 2. Its plugin dependency is pinned to 2.0.28. The broker protocol, protected credential files, message history and Codex/Claude adapters are unchanged. `src/migrate-v2.js` migrates Turnlink state; it is **not** an OpenCode migration command.
+Turnlink's OpenCode adapter is V2-only: minimum 2.0.28, major version 2. Its plugin SDK dependency is pinned to 2.5.1; the opt-in real-service test passed with OpenCode 2.0.28 and 2.5.1. The broker protocol, protected credential files, message history and Codex/Claude adapters are unchanged. `src/migrate-v2.js` migrates Turnlink state; it is **not** an OpenCode migration command.
 
 ## Cutover
 

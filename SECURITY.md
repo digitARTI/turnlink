@@ -6,7 +6,7 @@ Report vulnerabilities privately through [GitHub security advisories](https://gi
 
 | Version | Status |
 | --- | --- |
-| 0.2.x | Unreleased hardening candidate; protocol v2 and explicit migration. |
+| 0.2.x | Supported. Protocol v2; upgrading from 0.1 requires explicit migration. |
 | 0.1.x | Legacy trusted-host prototype. Its shared credential does not isolate clients. |
 
 The version on the default branch is authoritative until a release is published. Tests and workflow files in an unpushed working tree are not evidence that GitHub CI has passed.

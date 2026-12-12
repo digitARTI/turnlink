@@ -8,7 +8,7 @@
 
 OpenCode plugins · Codex in VS Code · Claude Code channels · Remote hosts over SSH
 
-[![Version](https://img.shields.io/badge/version-0.2.0_candidate-66e3bf?style=flat-square&labelColor=142236)](package.json)
+[![Version](https://img.shields.io/badge/version-0.2.0-66e3bf?style=flat-square&labelColor=142236)](package.json)
 [![Node.js](https://img.shields.io/badge/Node.js-22.22.2%2B-66e3bf?style=flat-square&labelColor=142236)](#quick-start)
 [![Transport](https://img.shields.io/badge/transport-WebSocket-8eb5ff?style=flat-square&labelColor=142236)](#how-it-works)
 [![Windows](https://img.shields.io/badge/Windows-native_launcher-8eb5ff?style=flat-square&labelColor=142236)](#windows-native-launcher)
@@ -20,7 +20,7 @@ OpenCode plugins · Codex in VS Code · Claude Code channels · Remote hosts ove
 
 ---
 
-> **v0.2 hardening candidate:** scoped host/session capabilities, protocol validation, resource limits and durable admission receipts are implemented. Existing v0.1 installations need [explicit migration](docs/hardening-v0.2.md). The earlier live wake proof records v0.1; real-model v2 cutover is a separate check. [Security policy](SECURITY.md).
+> **v0.2.0:** scoped host/session capabilities, protocol validation, resource limits and durable admission receipts. Existing v0.1 installations need [explicit migration](docs/hardening-v0.2.md); there is no protocol-v1 fallback. Known limits: Claude Code live wake and OpenCode V2 with a real model are not yet verified. [Release notes](docs/release-notes-0.2.0.md) · [Changelog](CHANGELOG.md) · [Security policy](SECURITY.md).
 
 ## The idea
 
@@ -119,7 +119,7 @@ The recipient should start a turn in the same conversation. Its explicit channel
 
 | Harness | Idle mechanism | Busy mechanism | Evidence |
 | :--- | :--- | :--- | :--- |
-| OpenCode >=2.0.28, <3 | Durable `session.prompt` with `resume: true` | Native `delivery: "steer"` | Real V2 service with a deterministic local model fixture; live-model V2 cutover remains unverified. |
+| OpenCode >=2.0.28, <3 | Durable `session.prompt` with `resume: true` | Native `delivery: "steer"` | Real V2 service (2.0.28 and 2.5.1) with a deterministic local model fixture; live-model V2 cutover remains unverified. |
 | Codex / official VS Code extension | App-server `turn/start` | App-server `turn/steer` | Protocol tests, real app-server initialization, and live remote idle-wake proof. |
 | Claude Code | Native `notifications/claude/channel` events | Native channel scheduling | Real MCP stdio notification tests; live model wake-up remains unverified. |
 
@@ -127,7 +127,7 @@ OpenCode steering takes effect at harness execution boundaries; it cannot undo a
 
 ### OpenCode
 
-The adapter is **V2-only**, tested with OpenCode 2.0.28. Install the repository dependencies before loading it. Configure the plugin **directory**, not the former `adapters/opencode.js` file URL.
+The adapter is **V2-only**, tested with OpenCode 2.0.28 and 2.5.1. Install the repository dependencies before loading it. Configure the plugin **directory**, not the former `adapters/opencode.js` file URL.
 
 Merge this entry into your project `opencode.json` or global OpenCode configuration:
 
@@ -488,7 +488,7 @@ npm run doctor
 
 The suite covers real sockets/MCP stdio, authorization attacks, routing, replay, session isolation, approvals, name lifecycle, exclusive persistence, malformed traffic, failed-write recovery, installer rollback, uncertain/late admission, private Windows config replacement and framework-metadata binding. OpenCode V2 tests additionally cover native tool schemas, admission retry, membership reload, question snapshots, persisted form blockers and event-stream recovery. Windows-specific cases cover native launcher delivery, private ACLs and notification shortcut identity. Reservation tests use a controlled clock.
 
-With OpenCode 2.0.28 installed, run the opt-in real-service test (isolated configuration and local model fixture, no paid API calls):
+With OpenCode 2.x installed, run the opt-in real-service test (isolated configuration and local model fixture, no paid API calls):
 
 ```bash
 TURNLINK_OPENCODE_INTEGRATION=1 node --test test/opencode-service.test.js
@@ -500,12 +500,12 @@ TURNLINK_OPENCODE_INTEGRATION=1 node --test test/opencode-service.test.js
 | :--- | :--- |
 | Node integration suite | Local migration tests passed; Windows-only cases skip elsewhere. The existing CI matrix covers Linux/macOS/Windows with Node22/24; the real OpenCode service test is opt-in. |
 | Real Codex initialization | CLI 0.161.0 and bundled 0.162.0-alpha.2 passed. |
-| Real OpenCode V2 service | 2.0.28 passed native tool execution, idle wake, busy steering, durable-ID retry, permission/form blocking and receiver reconnect with a deterministic local model fixture. |
+| Real OpenCode V2 service | 2.0.28 and 2.5.1 passed native tool execution, idle wake, busy steering, durable-ID retry, permission/form blocking and receiver reconnect with a deterministic local model fixture. |
 | Native Windows stdio + SSH fixture | Idle `turn/start`, busy `turn/steer`, and paths with spaces passed. |
-| Remote live model wake-up | Proven for v0.1; repeat after coordinated v2 migration. |
+| Remote live model wake-up | Codex: proven for v0.1 and again on protocol v2 after the coordinated fleet cutover ([evidence](docs/remote-wake-proof.md#codex-v2-busy-delivery-and-idle-wake-proof)). |
 | Claude live model wake-up | Not yet verified; native channel transport is covered by MCP tests. |
 
-The current OpenCode adapter targets V2 and was tested with 2.0.28; initial V1 deployment evidence used 1.18.35 and does not validate this adapter. Other inspected versions include Claude Code 2.1.86 and official Codex extension 26.1002.51308. The remote inspection also found extension 26.930.61225. Behavior depends on installed versions.
+The current OpenCode adapter targets V2 and was tested with 2.0.28 and 2.5.1; initial V1 deployment evidence used 1.18.35 and does not validate this adapter. Other inspected versions include Claude Code 2.1.86 and official Codex extension 26.1002.51308. The remote inspection also found extension 26.930.61225. Behavior depends on installed versions.
 
 [Live proof with exact message/session/turn correlation →](docs/remote-wake-proof.md)
 
@@ -561,7 +561,7 @@ docs/                         Remote design, live proof, local deployment record
 - [x] Gate 2: operator-supervised stop and resume, with manual confirmation of external work and source shutdown. [Supported procedure →](docs/migration-resume.md)
 - [ ] Complete storage-capacity acceptance, installed alert/workflow surfaces and remaining Windows/IDE/live-model operational acceptance. [Full delivery gates →](docs/control-plane-roadmap.md)
 - [ ] Verified same-window, same-project `/new` handoff.
-- [x] Per-host credentials and scoped session capabilities (v0.2 candidate).
+- [x] Per-host credentials and scoped session capabilities (v0.2.0).
 - [ ] Formal accepted / turn-started / processed lifecycle receipts.
 - [ ] Always-on broker and tunnel supervision.
 - [ ] Structured task/reply correlation and configurable wake policies.
