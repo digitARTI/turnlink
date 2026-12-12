@@ -147,7 +147,7 @@ be at least 30 days old and outside protected unresolved references. Archive-bac
 lookup preserves exact notification IDs, acknowledgement timestamps, historical
 pagination and exact acknowledgement retries after restart. Pending notices and
 unresolved evidence stay live. Export alone still reclaims nothing. See the
-[current execution ledger](remaining-development.md#storage-follow-through).
+[current execution ledger](remaining-development.md).
 
 The separate [operator-attention process](operator-attention.md) adds durable
 native submission classification and reconnect/outage handling. Neither a native

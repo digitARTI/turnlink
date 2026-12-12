@@ -59,6 +59,10 @@ explicitly; there is no protocol-v1 or shared-token fallback. Read the
 
 ### Changed
 
+- README shortened to a one-minute overview with a Claude Code quick start.
+  Long feature descriptions moved to `docs/features.md`, full Claude Code setup
+  to `docs/claude-code.md` and operational reference to `docs/reference.md`.
+  `npm run check:links` verifies relative links in the README and docs.
 - The OpenCode adapter is V2-only (OpenCode >= 2.0.28, < 3). Configure the
   plugin **directory** (`adapters/opencode`), not the former
   `adapters/opencode.js` file URL. OpenCode V1 is no longer supported.

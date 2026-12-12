@@ -144,8 +144,8 @@ dei writer, autorità completa o handoff nativo di produzione.
   ambiente predisposti; non va considerato prova di tutte le garanzie native.
 
 I resoconti delle prove fisiche e dei limiti delle impostazioni sintetiche sono
-nel [checkpoint](control-plane-roadmap.md#current-gate-2-checkpoint--2026-11-07)
-e nel [registro](remaining-development.md#gate-2-closure-checklist).
+nel [checkpoint](control-plane-roadmap.md#previous-gate-2-checkpoint--2026-11-07)
+e nel [registro](remaining-development.md).
 
 ## Recupero manuale: copertura verificata
 

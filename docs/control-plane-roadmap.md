@@ -74,7 +74,7 @@ manual broker transfer, the actual Windows proxy and Codex, task dispatch and
 coordinator acceptance for both formats. The records and model responses were
 synthetic test inputs, not evidence of autonomous settings collection. The
 detailed evidence and cleanup record are in
-[the execution ledger](remaining-development.md#gate-2-closure-checklist).
+[the execution ledger](remaining-development.md).
 
 On 2026-11-08 the complete manual OpenCode flow passed again from macOS to
 physical Reborn using stock OpenCode 2.2.6 on both hosts, the real Turnlink

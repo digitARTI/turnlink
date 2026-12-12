@@ -42,8 +42,8 @@ ricompilare i runtime senza una nuova istruzione esplicita.
   del gate tra runtime. Il percorso nativo Codex e l'orchestrazione ordinaria
   non hanno ancora la stessa copertura.
 
-Fonti e limiti: [checkpoint corrente](control-plane-roadmap.md#current-gate-2-checkpoint--2026-11-07),
-[registro](remaining-development.md#gate-2-closure-checklist),
+Fonti e limiti: [checkpoint corrente](control-plane-roadmap.md#previous-gate-2-checkpoint--2026-11-07),
+[registro](remaining-development.md),
 [receiver OpenCode](receiver-handoff.md#current-opencode-destination-result--2026-10-30).
 
 ## Ordine di lavoro
