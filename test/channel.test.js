@@ -468,7 +468,7 @@ test('OpenCode V2 admits peer input in the existing session without overriding a
 test('Claude MCP channel pushes unsolicited messages and requires explicit model acknowledgement', async t => {
   const { options, make, broker } = await setup(t);
   const transport = new StdioClientTransport({ command: process.execPath, args: [resolve('src/mcp.js'), '--claude-channel'],
-    env: { ...process.env, AGENT_CHANNEL_URL: options.url, AGENT_CHANNEL_TOKEN: options.token, AGENT_CHANNEL_SESSION_ID: 'claude-b', AGENT_CHANNEL_CREDENTIAL_DIR: options.credentialDirectory }, stderr: 'pipe' });
+    env: { ...process.env, AGENT_CHANNEL_URL: options.url, AGENT_CHANNEL_TOKEN: options.token, AGENT_CHANNEL_SESSION_ID: 'claude-b', CLAUDE_CODE_SESSION_ID: '', AGENT_CHANNEL_CREDENTIAL_DIR: options.credentialDirectory }, stderr: 'pipe' });
   const mcp = new Client({ name: 'test-harness', version: '1' });
   t.after(() => mcp.close());
   const events = [];
