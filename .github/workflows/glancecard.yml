@@ -1,0 +1,31 @@
+# La glance card del README (glancecard/turnlink.svg), ridisegnata ogni giorno con glancecard.
+# Il file vive nel ramo «glancecard», non in main: così la storia di main non ha un commit automatico
+# al giorno. Il README la prende da raw.githubusercontent.com. Non usa segreti: basta il token del workflow.
+name: Glance card
+
+on:
+  schedule:
+    - cron: "30 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  card:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Scrive solo questo lavoro, e solo sul ramo glancecard che ha preso.
+    permissions:
+      contents: write
+    steps:
+      # Le azioni sono fissate per commit (il tag è nel commento): un tag spostato non cambia la card.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          ref: glancecard
+      - uses: gfazioli/glancecard@35cc1e9b57646a0565205ead4537fb6e18641729  # v0.9.1
+        with:
+          repos: digitARTI/turnlink
+          theme: workbench
+          time-zone: Europe/Rome
+          commit-message: "glance card: aggiornata"
