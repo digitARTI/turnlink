@@ -1,0 +1,1 @@
+Card generata ogni giorno dal workflow Glance card.
