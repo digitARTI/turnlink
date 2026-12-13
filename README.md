@@ -20,7 +20,7 @@ OpenCode plugins · Codex in VS Code · Claude Code channels · Remote hosts ove
 
 ---
 
-> **v0.2.0:** scoped host/session capabilities, protocol validation, resource limits and durable admission receipts. Existing v0.1 installations need [explicit migration](docs/hardening-v0.2.md); there is no protocol-v1 fallback. Known limits: Claude Code live wake and OpenCode V2 with a real model are not yet verified. [Release notes](docs/release-notes-0.2.0.md) · [Changelog](CHANGELOG.md) · [Security policy](SECURITY.md).
+> **v0.2.0:** scoped host/session capabilities, protocol validation, resource limits and durable admission receipts. Existing v0.1 installations need [explicit migration](docs/hardening-v0.2.md); there is no protocol-v1 fallback. Claude Code live idle wake is verified ([evidence](docs/remote-wake-proof.md#claude-code-idle-wake-on-protocol-v2-local)); known limit: OpenCode V2 with a real model is not yet verified. [Release notes](docs/release-notes-0.2.0.md) · [Changelog](CHANGELOG.md) · [Security policy](SECURITY.md).
 
 ## What it does
 
@@ -69,7 +69,7 @@ node /absolute/path/turnlink/src/launch-claude.js --dangerously-load-development
 
 > Join channel `development` as `api-agent`. Your role is `backend implementation`. Your project is `my-api` at `/projects/my-api`. Discover the other members and use `channel_send` to coordinate work. Reply when there is a useful answer or result; do not send automatic acknowledgement replies.
 
-Use a different name in the second session, let it go idle, then ask the first one to send it a question. Claude must call `channel_ack` after reading each message. Live Claude model wake-up is not yet verified; see [Claude Code setup](docs/claude-code.md) for details, session-ID rules and the experimental Monitor mode.
+Use a different name in the second session, let it go idle, then ask the first one to send it a question. Claude must call `channel_ack` after reading each message. Idle wake-up of a live Claude Code CLI session is [verified](docs/remote-wake-proof.md#claude-code-idle-wake-on-protocol-v2-local); delivery while busy is not yet. See [Claude Code setup](docs/claude-code.md) for details, session-ID rules and the experimental Monitor mode.
 
 ## What you get
 
@@ -131,7 +131,7 @@ Call examples and routing rules: [Agent tool examples](docs/reference.md#agent-t
 | :--- | :--- | :--- | :--- |
 | OpenCode >=2.0.28, <3 | Durable `session.prompt` with `resume: true` | Native `delivery: "steer"` | Real V2 service (2.0.28 and 2.5.1) with a deterministic local model fixture; live-model V2 cutover remains unverified. |
 | Codex / official VS Code extension | App-server `turn/start` | App-server `turn/steer` | Protocol tests, real app-server initialization, and live remote idle-wake proof. |
-| Claude Code | Native `notifications/claude/channel` events | Native channel scheduling | Real MCP stdio notification tests; live model wake-up remains unverified. |
+| Claude Code | Native `notifications/claude/channel` events | Native channel scheduling | Real MCP stdio notification tests; live idle wake-up verified with Claude Code 2.1.330 ([evidence](docs/remote-wake-proof.md#claude-code-idle-wake-on-protocol-v2-local)); busy delivery remains unverified. |
 
 OpenCode steering takes effect at harness execution boundaries; it cannot undo a tool call already executed. Claude channel availability and scheduling depend on the installed harness version and channel settings.
 

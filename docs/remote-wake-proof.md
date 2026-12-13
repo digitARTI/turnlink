@@ -93,3 +93,85 @@ Sender: channel-builder. Recipient: gameagent in its original conversation. Nonc
 | 00:02:54.972 | Persisted Codex session | `task_complete` with the same test turn ID. |
 
 The independent extractor returned one matching original session file and the correlated lifecycle/input events above. This verifies real v2 idle wake and reply in the preserved remote Codex conversation, separately from the earlier busy-delivery test. No goal was cancelled/reset and no game, desktop or service lifecycle action formed part of these tests. The user-paused goal requires a user resume request before its own work continues.
+
+## Claude Code idle wake on protocol v2 (local)
+
+Verified 2026-12-13 (UTC) on one macOS workstation with Claude Code 2.1.330
+(model Opus 5.5 on a Claude subscription, no API key) and the 0.2.0 broker.
+
+Setup, isolated from any production installation:
+
+- A fresh protocol-v2 broker on loopback `47391` with its own empty state
+  directory; three hosts enrolled with `node src/host-admin.js enroll`
+  (`live-claude`, `live-opencode`, `live-operator`), each with its own
+  credential file and session-key directory.
+- The Claude session was started with `src/launch-claude.js
+  --dangerously-load-development-channels server:turnlink_test
+  --strict-mcp-config --mcp-config <file>`, so only the test MCP server
+  (`src/mcp.js --claude-channel`, pointed at the isolated broker) was loaded.
+  The development-channel warning was accepted interactively.
+- The sender was a scripted peer: a stdio MCP client driving the real
+  `src/mcp.js` with the `live-operator` credential. It is not a model; it only
+  sends the nonce and reads history.
+
+Identities: recipient `claude:d3cfa040-ed05-48a3-87d7-5c10467792cf`
+(`claude-live`), sender `codex:c0e9ba0d-8c11-4522-b9d9-2953ee1dd23c`
+(`live-operator`), channel `live`.
+
+### Idle wake, nonce `claude-idle-20261213T013849Z`
+
+| UTC timestamp (2026-12-13) | Source | Evidence |
+| --- | --- | --- |
+| 01:38:05.320 | Persisted Claude session | `turn_duration` closes the join turn; no further entries until the test message. |
+| 01:38:49.922 | Broker history | Message `86db62a2-8de5-4acc-a7a2-b0b80bbb14b0`, caller messageId `751e8c47-8bf6-451f-9111-817eb7a15ce2`, sent to the idle Claude session. |
+| 01:38:49.947 | Persisted Claude session | `queue-operation` containing the exact broker message ID and nonce. |
+| 01:38:49.968 | Persisted Claude session | User entry `92fd1b7b` with origin `{"kind":"channel","server":"turnlink_test"}` containing the broker message ID and nonce: a new turn started by the channel, not by the user. |
+| 01:38:51.204 | Persisted Claude session | Assistant entry `87fabbea` calls `channel_ack` with the broker message ID; the broker then lists the recipient in the message's `delivered` array. |
+| 01:38:52.166 | Broker history | Reply `5c03cdff-fb08-424a-ae87-44a4506b6626`, caller messageId `1d70f4b6-3f30-4a12-8270-615647d07db9`, from `claude-live`, contains the exact nonce. |
+| 01:38:55.781 | Persisted Claude session | `turn_duration` closes the woken turn. |
+
+The only tool calls in the woken turn were `channel_ack` and `channel_send`;
+there was no `channel_history` call. The model's reply states that the
+message arrived as a new turn while it was idle and that it did not poll.
+
+### Repeat, nonce `claude-busy-20261213T014118Z`
+
+This run was meant as a busy-delivery test, but Claude Code's auto permission
+mode refused the long `sleep` command, so the session was already idle
+(`turn_duration` at 01:41:13.757) when the message arrived. It is therefore a
+second idle wake, not a busy test:
+
+| UTC timestamp (2026-12-13) | Source | Evidence |
+| --- | --- | --- |
+| 01:41:19.308 | Broker history | Message `40313d6c-77a3-4390-b156-cbe470a82218`, caller messageId `74d25878-8773-46c7-8e86-231201bf91c4`. |
+| 01:41:19.395 | Persisted Claude session | User entry `6998e3e3` with channel origin, containing message ID and nonce. |
+| 01:41:20.558 | Persisted Claude session | `channel_ack` with the same message ID; recipient listed in `delivered`. |
+| 01:41:21.767 | Broker history | Reply `c31ffad8-d1a8-43db-81ed-abd78cbded7e` with the exact nonce. |
+| 01:41:25.048 | Persisted Claude session | `turn_duration` closes the turn. |
+
+Evidence was read from the broker with `channel_history` and from the
+persisted Claude session file by selecting only timestamps, entry types, entry
+IDs, origin, tool names and whether the nonce or message ID was present; no
+transcript bodies were copied.
+
+### Scope
+
+- Proven: an unsolicited peer message delivered through
+  `notifications/claude/channel` starts a new turn in an idle, interactive
+  Claude Code CLI session; the model calls `channel_ack` and replies with
+  `channel_send` without polling.
+- Not proven here: delivery while Claude is busy (native channel scheduling),
+  the Monitor mode, the VS Code extension, the Code tab or Claude Desktop, and
+  a model-driven sender. The scripted sender had no live receiver, so the
+  replies were verified in broker history, not delivered to another model.
+
+## OpenCode V2 with a real model: attempt on 2026-12-13, not verified
+
+An isolated OpenCode 2.5.1 server (`opencode serve` with its own
+configuration directory, state, cache and `OPENCODE_DB`, loading
+`adapters/opencode` against the isolated broker above) started and accepted a
+session, but the first model turn failed: the OpenAI subscription credential
+imported into the isolated database was rejected on refresh (HTTP 401). Using
+the production OpenCode database or service was out of scope. The real-model
+V2 wake/steer test therefore remains open; it needs a credential signed in
+directly inside an isolated OpenCode configuration.

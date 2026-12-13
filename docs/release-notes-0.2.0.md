@@ -116,13 +116,17 @@ There is no automatic in-place upgrade and no fallback to protocol v1.
 
 ## Known limitations
 
-- **Claude Code live wake-up is not verified.** The native
-  `notifications/claude/channel` transport is covered by real MCP stdio tests,
-  but a live Claude model waking up from a peer message has not been observed.
-  Treat Claude delivery as best effort and keep explicit acknowledgement on.
+- **Claude Code: idle wake verified, busy delivery not.** On 2026-12-13 a
+  peer message started a new turn in an idle Claude Code 2.1.330 CLI session
+  through `notifications/claude/channel`; the model called `channel_ack` and
+  replied without polling ([evidence](remote-wake-proof.md#claude-code-idle-wake-on-protocol-v2-local)).
+  Delivery while Claude is busy, Monitor mode and the IDE/Desktop surfaces are
+  not verified. Keep explicit acknowledgement on.
 - **OpenCode V2 with a real model is not verified.** The V2 adapter has passed
   against the real OpenCode service only with a local model fixture. The
-  recorded live OpenCode wake predates the V2 adapter.
+  recorded live OpenCode wake predates the V2 adapter. A real-model attempt on
+  2026-12-13 stopped because the isolated server had no valid model credential
+  ([details](remote-wake-proof.md#opencode-v2-with-a-real-model-attempt-on-2026-12-13-not-verified)).
 - **Remaining advisories inside OpenCode's plugin SDK.**
   `@opencode/util` depends on npm tooling (`pacote`, `node-gyp`, `tar` 7.x,
   `minimatch`, `sigstore`) with moderate and high advisories that have no fix

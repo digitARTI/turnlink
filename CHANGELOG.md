@@ -81,8 +81,8 @@ explicitly; there is no protocol-v1 or shared-token fallback. Read the
 
 ### Known limitations
 
-- Claude Code live model wake-up is not verified; the native channel transport
-  is covered by MCP stdio tests only.
+- Claude Code: live idle wake verified (Claude Code 2.1.330, CLI with the
+  development channel); delivery while busy is not verified.
 - OpenCode V2 with a real model is not verified; the real-service test uses a
   deterministic local model fixture (passed on OpenCode 2.0.28 and 2.5.1).
 - Delivery is at least once. Arbitrary task side effects are not exactly once.

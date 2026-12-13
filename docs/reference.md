@@ -237,9 +237,10 @@ TURNLINK_OPENCODE_INTEGRATION=1 node --test test/opencode-service.test.js
 | Real OpenCode V2 service | 2.0.28 and 2.5.1 passed native tool execution, idle wake, busy steering, durable-ID retry, permission/form blocking and receiver reconnect with a deterministic local model fixture. |
 | Native Windows stdio + SSH fixture | Idle `turn/start`, busy `turn/steer`, and paths with spaces passed. |
 | Remote live model wake-up | Codex: proven for v0.1 and again on protocol v2 after the coordinated fleet cutover ([evidence](remote-wake-proof.md#codex-v2-busy-delivery-and-idle-wake-proof)). |
-| Claude live model wake-up | Not yet verified; native channel transport is covered by MCP tests. |
+| Claude live model wake-up | Idle wake verified on protocol v2 with Claude Code 2.1.330 (CLI, development channel): new turn from the channel, `channel_ack`, reply without polling ([evidence](remote-wake-proof.md#claude-code-idle-wake-on-protocol-v2-local)). Busy delivery, Monitor mode and IDE/Desktop surfaces not verified. |
+| OpenCode V2 live model | Not yet verified; a 2026-12-13 attempt stopped at the model credential ([details](remote-wake-proof.md#opencode-v2-with-a-real-model-attempt-on-2026-12-13-not-verified)). |
 
-The current OpenCode adapter targets V2 and was tested with 2.0.28 and 2.5.1; initial V1 deployment evidence used 1.18.35 and does not validate this adapter. Other inspected versions include Claude Code 2.1.86 and official Codex extension 26.1002.51308. The remote inspection also found extension 26.930.61225. Behavior depends on installed versions.
+The current OpenCode adapter targets V2 and was tested with 2.0.28 and 2.5.1; initial V1 deployment evidence used 1.18.35 and does not validate this adapter. Other inspected versions include Claude Code 2.1.86 (2.1.330 for the live Claude wake) and official Codex extension 26.1002.51308. The remote inspection also found extension 26.930.61225. Behavior depends on installed versions.
 
 [Live proof with exact message/session/turn correlation →](remote-wake-proof.md)
 
