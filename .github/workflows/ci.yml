@@ -60,7 +60,7 @@ jobs:
           } finally {
             Remove-Item -LiteralPath $path -Recurse -Force
           }
-      - run: npm audit --audit-level=high
+      - run: npm run check:audit
   secrets:
     runs-on: ubuntu-latest
     timeout-minutes: 10

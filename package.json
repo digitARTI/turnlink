@@ -25,6 +25,7 @@
     "test:notifications": "node --test test/control-notifications.test.js test/dashboard.test.js test/notification-watch.test.js",
     "check": "node src/check-source.js",
     "check:links": "node src/check-doc-links.js",
+    "check:audit": "node src/check-audit.js",
     "mcp": "node src/mcp.js",
     "codex": "node src/codex-tui.js",
     "doctor": "node src/doctor.js",

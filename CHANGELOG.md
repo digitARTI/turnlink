@@ -31,6 +31,9 @@ explicitly; there is no protocol-v1 or shared-token fallback. Read the
   pong responses on the broker transport).
 - `@opencode/plugin` 2.5.1 clears the critical advisories reachable through
   `@opencode/util` <= 2.5.0.
+- CI audit (`npm run check:audit`) fails on every high or critical advisory except
+  the reviewed `tar` 7 advisories, which reach Turnlink only through
+  `@opencode/plugin` and are not loaded by it.
 
 ### Added
 
