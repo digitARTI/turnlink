@@ -120,6 +120,28 @@ This topology depends on your workstation staying awake. For continuous availabi
 
 [External-host design and deployment notes →](external-host-design.md)
 
+## Codex CLI launcher
+
+For the interactive Codex CLI, Turnlink provides a launcher that connects the
+terminal UI to its stdio proxy over an authenticated, loopback-only WebSocket.
+The launcher runs the official Codex executable; it does not replace or patch it.
+Configure the MCP server as shown in the
+[README](../README.md#codex-in-vs-code), then set `AGENT_CHANNEL_CODEX_EXECUTABLE` to the
+absolute path of the official executable and set `AGENT_CHANNEL_URL`,
+`AGENT_CHANNEL_TOKEN_FILE`, and `AGENT_CHANNEL_CREDENTIAL_DIR` to the same
+broker and private credentials used by the MCP server. Start a new terminal
+session with `npm run codex --` or resume one with
+`npm run codex -- resume <session-id>`. Stop the original session before
+resuming it; this launcher does not provide native writer exclusion. The
+launcher is for the terminal UI and does not automatically reconfigure the
+Codex desktop application or an already-running interface. Verify that the
+session's receiver is connected after joining the channel.
+
+When the conversation is owned by the local shared Codex app-server daemon,
+set `AGENT_CHANNEL_CODEX_DAEMON_PROXY=1` for the launcher. Turnlink connects to
+that daemon's existing local socket instead of starting another app-server.
+The daemon must already be running.
+
 ## Windows native launcher
 
 The native launcher lets the official Codex extension execute the Node proxy through `chatgpt.cliExecutable`. Build with Go 1.24+; the deployment build used Go 1.26.
