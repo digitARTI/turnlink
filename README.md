@@ -18,6 +18,9 @@ OpenCode plugins · Codex in VS Code · Claude Code channels · Remote hosts ove
 
 </div>
 
+<p align="center"><img src="https://raw.githubusercontent.com/digitARTI/turnlink/glancecard/glancecard/turnlink.svg" width="880" alt="turnlink at a glance, updated every day: commits of the last 30 days, releases, stars, issues and pull requests, a year of commits, the rhythm of the week, the languages, the latest commits and releases, who contributed." /><br>
+<sub>Card made with <a href="https://github.com/gfazioli/glancecard">glancecard</a> · updated every day</sub></p>
+
 ---
 
 > **v0.2.0:** scoped host/session capabilities, protocol validation, resource limits and durable admission receipts. Existing v0.1 installations need [explicit migration](docs/hardening-v0.2.md); there is no protocol-v1 fallback. Claude Code live idle wake is verified ([evidence](docs/remote-wake-proof.md#claude-code-idle-wake-on-protocol-v2-local)); known limit: OpenCode V2 with a real model is not yet verified. [Release notes](docs/release-notes-0.2.0.md) · [Changelog](CHANGELOG.md) · [Security policy](SECURITY.md).
@@ -247,3 +250,16 @@ Run `npm ci` and `npm test`. Changes to the Windows launcher should also be cros
 [Report an issue](https://github.com/digitARTI/turnlink/issues) · [Discuss a change](https://github.com/digitARTI/turnlink/discussions) · [Logo and brand assets](docs/branding.md) · [Read the wake proof](docs/remote-wake-proof.md)
 
 </div>
+
+---
+
+<p align="center">
+  <a href="https://digitarti.github.io">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://digitarti.github.io/assets/brand/logo-orizzontale-negativo.svg" />
+      <img src="https://digitarti.github.io/assets/brand/logo-orizzontale.svg" alt="digitARTI" width="150" />
+    </picture>
+  </a>
+  <br>
+  <sub>A digitARTI project</sub>
+</p>
