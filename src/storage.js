@@ -1,4 +1,4 @@
-import { constants, openSync, closeSync, writeFileSync, fsyncSync, renameSync, unlinkSync,
+import { constants, openSync, closeSync, writeFileSync, fsyncSync, renameSync, linkSync, unlinkSync,
   mkdirSync, mkdtempSync, lstatSync, fstatSync, readFileSync } from 'node:fs';
 import { dirname, toNamespacedPath } from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -91,6 +91,26 @@ export function atomicWrite(path, value) {
     if (fd !== undefined) closeSync(fd);
     try { unlinkSync(temporary); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   }
+}
+// Creates a file that other processes may be waiting for. The link publishes the
+// complete content in one step and, unlike a rename, never replaces a file that
+// already exists. Returns false when another creator won.
+export function createPrivate(path, value) {
+  const temporary = `${path}.${randomUUID()}.tmp`;
+  let fd;
+  try {
+    fd = openSync(temporary, 'wx', 0o600);
+    writeFileSync(fd, value); fsyncSync(fd); closeSync(fd); fd = undefined;
+    try { linkSync(temporary, path); } catch (error) { if (error.code === 'EEXIST') return false; throw error; }
+  } finally {
+    if (fd !== undefined) closeSync(fd);
+    try { unlinkSync(temporary); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+  }
+  if (process.platform !== 'win32') {
+    const directory = openSync(dirname(path), constants.O_RDONLY);
+    try { fsyncSync(directory); } finally { closeSync(directory); }
+  }
+  return true;
 }
 export function acquireStore(path, onCompromised) {
   privateDirectory(path);

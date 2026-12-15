@@ -1,8 +1,8 @@
 import { join } from 'node:path';
 import { homedir } from 'node:os';
 import { randomBytes, createHash, timingSafeEqual } from 'node:crypto';
-import { writeFileSync, openSync, closeSync, fsyncSync } from 'node:fs';
-import { privateDirectory, readPrivate } from './storage.js';
+import { openSync, closeSync, fsyncSync } from 'node:fs';
+import { createPrivate, privateDirectory, readPrivate } from './storage.js';
 
 export const stateDir = process.env.AGENT_CHANNEL_STATE_DIR || join(homedir(), '.local/share/agent-channel');
 export const url = process.env.AGENT_CHANNEL_URL || 'ws://127.0.0.1:47321';
@@ -19,17 +19,7 @@ function credentialFile(path, create) {
   try { return validateCredential(readPrivate(path, 128).trim()); } catch (error) {
     if (!create || error.code !== 'ENOENT') throw error;
     privateDirectory(join(path, '..'));
-    let fd;
-    try {
-      fd = openSync(path, 'wx', 0o600);
-      writeFileSync(fd, randomBytes(32).toString('hex'));
-      fsyncSync(fd); closeSync(fd); fd = undefined;
-      if (process.platform !== 'win32') {
-        const parent = openSync(join(path, '..'), 'r'); try { fsyncSync(parent); } finally { closeSync(parent); }
-      }
-    }
-    catch (e) { if (e.code !== 'EEXIST') throw e; }
-    finally { if (fd !== undefined) closeSync(fd); }
+    createPrivate(path, randomBytes(32).toString('hex'));
     return validateCredential(readPrivate(path, 128).trim());
   }
 }
@@ -61,17 +51,7 @@ export function receiverHandoffKey(hostId, agentId, transitionID, directory, cre
   privateDirectory(root);
   const host = join(root, digest(hostId)); privateDirectory(host);
   const file = join(host, `${digest(agentId)}.receiver.${digest(transitionID)}.key`);
-  if (create) {
-    let fd;
-    try {
-      fd = openSync(file, 'wx', 0o600);
-      writeFileSync(fd, randomBytes(32).toString('hex')); fsyncSync(fd); closeSync(fd); fd = undefined;
-      if (process.platform !== 'win32') {
-        const parent = openSync(host, 'r'); try { fsyncSync(parent); } finally { closeSync(parent); }
-      }
-    } catch (error) { if (error.code !== 'EEXIST') throw error; }
-    finally { if (fd !== undefined) closeSync(fd); }
-  }
+  if (create) createPrivate(file, randomBytes(32).toString('hex'));
   return validateCredential(readPrivate(file, 128).trim());
 }
 export const identity = (harness, sessionId) => `${harness}:${sessionId}`;
