@@ -594,5 +594,5 @@ Run `npm ci` and `npm test`. Changes to the Windows launcher should also be cros
     </picture>
   </a>
   <br>
-  <sub>A digitARTI project. Human in the loop, agents in the build.</sub>
+  <sub>A digitARTI project</sub>
 </p>
