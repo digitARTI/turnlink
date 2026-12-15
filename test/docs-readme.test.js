@@ -8,7 +8,8 @@ const readme = fileURLToPath(new URL('../README.md', import.meta.url));
 const packageJson = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 
 function quickStart() {
-  const text = readFileSync(readme, 'utf8');
+  // Windows checkouts can use CRLF line endings.
+  const text = readFileSync(readme, 'utf8').replaceAll('\r\n', '\n');
   const start = text.indexOf('## Quick start (Claude Code)');
   assert.ok(start >= 0, 'README has a Claude Code quick start');
   const end = text.indexOf('\n## ', start + 1);
