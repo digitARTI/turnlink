@@ -100,7 +100,7 @@ There is no automatic in-place upgrade and no fallback to protocol v1.
 
 ## Verification
 
-- Default suite (`npm test`): 800 tests, 42 of them skipped by design
+- Default suite (`npm test`): 810 tests, 42 to 49 of them skipped by design, depending on the platform
   (Windows/Linux-only cases and opt-in desktop, Docker, VM and official-runtime
   checks; see the [skip audit](test-skip-audit.md)). The release gate is zero
   failures on the Linux/macOS/Windows CI matrix with Node 22 and 24.

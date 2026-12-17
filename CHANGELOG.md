@@ -4,7 +4,7 @@ All notable changes to Turnlink are recorded here. Versions follow
 [Semantic Versioning](https://semver.org/); while the major version is 0,
 a minor release can contain breaking changes.
 
-## [0.2.0] - Unreleased
+## [0.2.0] - 2026-12-17
 
 Hardening release. **Breaking:** an existing 0.1 installation must be migrated
 explicitly; there is no protocol-v1 or shared-token fallback. Read the
