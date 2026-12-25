@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with:
           ref: glancecard
-      - uses: gfazioli/glancecard@35cc1e9b57646a0565205ead4537fb6e18641729  # v0.9.1
+      - uses: gfazioli/glancecard@1cac29b5ca2f68ed2f173da0e21cd672e0344190  # v1.2.0
         with:
           repos: digitARTI/turnlink
           theme: workbench
